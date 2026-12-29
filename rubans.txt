@@ -1,0 +1,219 @@
+LA REVANCHE DES DÉS   /   THE DICE REMATCH   /   PliQuartz
+
+Français puis anglais. Les nombres se trouvent sous les deux notices.
+English follows French. Both guides use the same numbers below.
+
+FRANÇAIS
+
+1. Un dé ordinaire équilibré suffit. Lancez-le. Le résultat indique la
+   colonne à lire sur la ligne choisie (A, B ou C). Relancez à chaque
+   fois, séparément pour chaque dé et chaque jet. Le plus grand total
+   gagne. Deux totaux identiques donnent un nul.
+
+2. Recopiez le jeu I. Pour le jeu II, échangez les deux dernières
+   valeurs de A avec celles de C, dans l’ordre indiqué.
+
+   AB signifie A contre B. À un jet, le premier dé de chaque duel
+   (AB, BC, CA) gagne 19 fois sur 36 dans les deux jeux. Pour le
+   vérifier, prenez chaque valeur du premier dé et comptez combien
+   de valeurs du second elle bat. Additionnez les six comptes.
+
+3. Notez vos pronostics dans l’ordre des six rubans. Qui gagne le
+   plus souvent si chacun double sa valeur sans relancer ? Et si chacun
+   additionne deux jets indépendants ? Un favori gagne plus souvent
+   qu’il ne perd. Notez = pour deux nombres de victoires égaux.
+
+   Gardez la dernière colonne pour la somme vérifiée à l’étape 4.
+
+   Duel   Jeu    Même jet × 2   Somme de 2 jets   Favori vérifié
+                                                  Somme de 2 jets
+   AB     I      ____________   _______________   _______________
+   AB     II     ____________   _______________   _______________
+   BC     I      ____________   _______________   _______________
+   BC     II     ____________   _______________   _______________
+   CA     I      ____________   _______________   _______________
+   CA     II     ____________   _______________   _______________
+
+   Après vos pronostics, essayez les colonnes 5 puis 3 pour A, 2 puis 3
+   pour B. Qui gagne cette partie dans chaque jeu ?
+
+4. Vérifiez la règle des deux jets avec les six rubans ci-dessous.
+   Chaque ligne regroupe les résultats à un jet de même écart absolu.
+   Les cinq colonnes, de gauche à droite, donnent l’écart (gap), les
+   victoires du premier dé (wins), celles du second (losses), la borne
+   gauche (left) et la borne droite (right). Les bornes comptent les
+   résultats déjà classés avant ce groupe, puis en l’incluant.
+
+   Par ligne, multipliez wins par la somme de left et right. Le début
+   du ruban AB I donne 3 × (0 + 4) = 12, puis 2 × (4 + 9) = 26.
+
+   Le premier dé marque 1 point par victoire, un demi-point par nul
+   et 0 par défaite. Additionnez les produits du ruban. Les demi-points
+   sont déjà inclus. À égalité, chaque dé reçoit 648 des 1 296 points.
+   Au-dessus de 648, notez la première lettre du duel. En dessous,
+   notez la seconde. À 648, écrivez « = ». Reportez chaque réponse
+   dans la dernière colonne, sur la ligne du même duel et du même jeu.
+
+ENGLISH
+
+1. Use one fair six-sided die. Each roll picks a column in the row
+   you chose (A, B or C). Roll separately for each die every time.
+   The higher total wins. Equal totals are a draw.
+
+2. Copy set I. To make set II, swap the last two numbers of A with
+   the last two of C, keeping the order shown.
+
+   AB means A against B. On one roll, the first die in each match
+   (AB, BC, CA) wins 19 times out of 36 in both sets. To check this,
+   take each number on the first die and count how many values on
+   the other die it beats. Add those six counts.
+
+3. Make predictions in the order of the six strips. First double
+   each player's value without rolling again. Then try the other rule,
+   adding two independent rolls per player. Write = for equal win counts.
+
+   Leave the last column blank until you check the sums in step 4.
+
+   Match  Set    Same roll × 2   Sum of two rolls   Checked favourite
+                                                    Sum of two rolls
+   AB     I      _____________   ________________   _________________
+   AB     II     _____________   ________________   _________________
+   BC     I      _____________   ________________   _________________
+   BC     II     _____________   ________________   _________________
+   CA     I      _____________   ________________   _________________
+   CA     II     _____________   ________________   _________________
+
+   After predicting, try columns 5 then 3 for A and 2 then 3 for B.
+   Who wins this particular match in each set?
+
+4. For the two-roll rule, use the six strips below. Each line groups
+   one-roll outcomes by the absolute gap between the two values. The
+   columns give that gap, wins for the first die, losses for that die,
+   and two ticks. The left tick counts outcomes before the group.
+   The right tick counts outcomes through the end of the group.
+
+   For each line multiply wins by the sum of left and right. In AB I
+   the first two products are 3 × (0 + 4) = 12 and 2 × (4 + 9) = 26.
+
+   The first die scores 1 point per win, half a point per draw and
+   0 per loss. Add the products on the strip. Half points are already
+   included. An even split gives each die 648 out of 1,296 points.
+   Above 648, write the first letter of the match. Below 648, write
+   the second. At 648, write “=”. Copy each answer to the last column
+   on the row with the same match and set.
+
+JEU I / SET I
+Jet / Roll       1    2    3    4    5    6
+A                4   11   12   16    1   13
+B                3    7    8   10   14   15
+C                2    6   17   18    5    9
+
+JEU II / SET II
+Jet / Roll       1    2    3    4    5    6
+A                4   11   12   16    5    9
+B                3    7    8   10   14   15
+C                2    6   17   18    1   13
+
+RUBANS / STRIPS
+
+AB I
+   gap   wins losses   left  right
+      1      3      1      0      4
+      2      2      3      4      9
+      3      2      3      9     14
+      4      2      2     14     18
+      5      2      0     18     20
+      6      2      2     20     24
+      7      0      1     24     25
+      8      2      0     25     27
+      9      2      1     27     30
+     10      1      1     30     32
+     11      0      1     32     33
+     13      1      1     33     35
+     14      0      1     35     36
+
+AB II
+   gap   wins losses   left  right
+      1      4      1      0      5
+      2      4      2      5     11
+      3      1      4     11     16
+      4      2      2     16     20
+      5      1      2     20     23
+      6      2      2     23     27
+      8      2      0     27     29
+      9      2      1     29     32
+     10      0      2     32     34
+     11      0      1     34     35
+     13      1      0     35     36
+
+BC I
+   gap   wins losses   left  right
+      1      3      1      0      4
+      2      2      3      4      9
+      3      1      3      9     13
+      4      1      1     13     15
+      5      3      0     15     18
+      6      2      1     18     21
+      7      0      1     21     22
+      8      2      1     22     25
+      9      2      1     25     28
+     10      1      2     28     31
+     11      0      1     31     32
+     12      1      0     32     33
+     13      1      0     33     34
+     14      0      1     34     35
+     15      0      1     35     36
+
+BC II
+   gap   wins losses   left  right
+      1      3      0      0      3
+      2      3      1      3      7
+      3      0      4      7     11
+      4      1      1     11     13
+      5      1      1     13     15
+      6      2      1     15     18
+      7      1      1     18     20
+      8      2      1     20     23
+      9      2      1     23     26
+     10      0      3     26     29
+     11      0      1     29     30
+     12      1      0     30     31
+     13      2      0     31     33
+     14      1      1     33     35
+     15      0      1     35     36
+
+CA I
+   gap   wins losses   left  right
+      1      3      0      0      3
+      2      2      2      3      7
+      3      0      1      7      8
+      4      2      1      8     11
+      5      4      1     11     16
+      6      2      2     16     20
+      7      1      3     20     24
+      8      1      1     24     26
+      9      0      1     26     27
+     10      0      2     27     29
+     11      0      2     29     31
+     13      1      0     31     32
+     14      1      1     32     34
+     16      1      0     34     35
+     17      1      0     35     36
+
+CA II
+   gap   wins losses   left  right
+      1      3      0      0      3
+      2      3      1      3      7
+      3      0      4      7     11
+      4      1      1     11     13
+      5      1      1     13     15
+      6      2      1     15     18
+      7      1      1     18     20
+      8      2      1     20     23
+      9      2      1     23     26
+     10      0      3     26     29
+     11      0      1     29     30
+     12      1      0     30     31
+     13      2      0     31     33
+     14      1      1     33     35
+     15      0      1     35     36

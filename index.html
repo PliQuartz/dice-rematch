@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#073f34">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="Trois dés, deux bandes à échanger. Devinez quel dé gagnera le plus souvent en deux lancers, puis refaites le compte sur papier.">
+  <title>La revanche des dés · PliQuartz</title>
+  <link rel="icon" href="jet.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tapis.css">
+  <script defer src="duel.js"></script>
+  <script defer src="table.js"></script>
+</head>
+<body>
+  <header>
+    <a class="nom" href="https://pliquartz.github.io/"><span aria-hidden="true">◆ ○</span> PliQuartz</a>
+    <a class="papier" href="atelier.pdf" data-en="Print both sheets">Imprimer les deux feuilles</a>
+    <nav aria-label="Langue" data-label="Language">
+      <a href="#fr" lang="fr" id="francais" aria-label="Français" aria-current="true">FR</a>
+      <a href="#en" lang="en" id="anglais" aria-label="English">EN</a>
+    </nav>
+  </header>
+  <noscript><p>Jouez sur papier. <a href="atelier.pdf">Feuilles en français</a> · <a href="rematch.pdf">English worksheets</a> · <a href="rubans.txt">Texte / Text</a></p></noscript>
+  <main hidden>
+    <div class="enseigne">
+      <img class="a" src="a-i.svg" width="730" height="340" alt="">
+      <div class="titre">
+      <h1 data-en="The dice rematch">La revanche des dés</h1>
+      <p data-en="On one roll, A has the edge over B, B over C and C over A. What about two rolls?">En un jet, A a l’avantage sur B, B sur C et C sur A. Et en deux jets ?</p>
+      </div>
+      <img class="c" src="c-i.svg" width="730" height="340" alt="">
+    </div>
+    <div class="jeu">
+      <section class="tapis" aria-labelledby="titreJeu">
+        <div class="tour">
+          <h2 id="titreJeu">Jeu I</h2>
+          <button id="echanger"><span aria-hidden="true">⇅</span> <span data-en="Swap the strips">Échanger les bandes</span></button>
+        </div>
+        <table id="des">
+          <caption class="seul" data-en="Six equally likely faces per die, read from left to right">Six faces équiprobables par dé, de gauche à droite</caption>
+          <thead><tr id="colonnes"><th scope="col" data-en="Die">Dé</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="indication" id="bandes"></p>
+        <div class="duels" role="group" aria-label="Duel" data-label="Match">
+          <strong data-en="Match">Duel</strong>
+          <button data-paire="AB" aria-pressed="true">AB</button>
+          <button data-paire="BC" aria-pressed="false">BC</button>
+          <button data-paire="CA" aria-pressed="false">CA</button>
+        </div>
+      </section>
+      <section class="ticket" aria-labelledby="duel">
+        <div class="numero"><h2 id="duel"></h2><span id="progression"></span></div>
+        <p id="question"></p>
+        <div id="pronostic" role="group" aria-labelledby="question">
+          <button data-prono="0"></button>
+          <button data-prono="=" data-label="Equal" aria-label="Autant"><span class="mot" data-en="Equal">Autant</span><span class="signe" aria-hidden="true">=</span></button>
+          <button data-prono="1"></button>
+        </div>
+        <div id="comptes" role="status" aria-atomic="true">
+          <div id="annonce"></div>
+          <dl>
+            <div><dt id="etiquetteG"></dt><dd id="vG"></dd></div>
+            <div><dt data-en="Draws">Nuls</dt><dd id="vN"></dd></div>
+            <div><dt id="etiquetteD"></dt><dd id="vD"></dd></div>
+          </dl>
+          <p id="conclusion"></p>
+        </div>
+        <button id="comparer"></button>
+      </section>
+    </div>
+    <div class="suite">
+      <details id="partie">
+        <summary data-en="Play one match, roll by roll">Jouer une partie, jet par jet</summary>
+        <div class="partie">
+          <div>
+            <h2 id="duelPartie"></h2>
+            <p data-en="Roll an ordinary die four times or choose four columns. The values in each row add up. The higher total wins.">Lancez quatre fois un dé ordinaire ou choisissez quatre colonnes. Additionnez les valeurs de chaque ligne. Le plus grand total gagne.</p>
+            <p id="choisi"></p>
+          </div>
+          <div>
+            <table id="jets">
+              <thead><tr><th scope="col" data-en="Die">Dé</th><th scope="col" data-en="Roll 1">Jet 1</th><th scope="col" data-en="Roll 2">Jet 2</th><th scope="col">Total</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p id="partieFin" role="status" aria-atomic="true"></p>
+            <div class="petits"><button id="rejouer"></button><button id="exemple" data-en="Sheet example">Exemple papier</button><button id="nul" data-en="Try a draw">Essayer un nul</button></div>
+          </div>
+        </div>
+      </details>
+      <details id="ruban" hidden>
+        <summary data-en="Check the result with the paper strip">Vérifier le résultat avec le ruban</summary>
+        <div class="preuve">
+          <h2 id="duelRuban"></h2>
+          <p id="explication"></p>
+          <div id="symboles" aria-hidden="true"></div>
+          <div id="explorer">
+            <button id="moins" aria-label="Bloc précédent" data-label="Previous block">←</button>
+            <label><span data-en="Gap">Écart</span> <select id="ecart" autocomplete="off"></select></label>
+            <button id="plus" aria-label="Bloc suivant" data-label="Next block">→</button>
+          </div>
+          <p id="terme" role="status" aria-atomic="true"></p>
+          <p id="somme"></p>
+          <p id="calcul"></p>
+        </div>
+      </details>
+      <details id="feuille">
+        <summary data-en="Review my predictions">Relire mes pronostics</summary>
+        <table id="historique"><thead><tr>
+          <th scope="col" data-en="Match">Duel</th><th scope="col" data-en="Set">Jeu</th>
+          <th scope="col" data-en="Pick">Choix</th><th scope="col" data-label="Favourite" aria-label="Favori"><span class="long" data-en="Favourite">Favori</span><span class="court" aria-hidden="true">Fav.</span></th>
+        </tr></thead><tbody></tbody></table>
+        <p data-en="Doubling a single roll on both sides changes no winner. Each comparison keeps the same order. Adding two independent rolls can change the favourite.">Doubler le même jet des deux côtés conserve l’ordre des valeurs. Additionner deux jets indépendants peut changer le favori.</p>
+        <p data-en="A favourite wins more often than it loses. A draw is one match with equal totals. The symbol = means both dice win equally often.">Un favori gagne plus souvent qu’il ne perd. Un nul désigne une partie à scores égaux. Le signe = indique deux dés qui gagnent aussi souvent.</p>
+        <button id="reprendre" data-en="Clear my predictions">Effacer mes pronostics</button>
+        <span id="efface" role="status"></span>
+      </details>
+    </div>
+  </main>
+  <footer>
+    <a class="papier" href="atelier.pdf" data-en="Two sheets · PDF">Deux feuilles · PDF</a>
+    <a href="rubans.txt" data-en="Plain text">Version texte</a>
+    <a id="source" href="https://github.com/PliQuartz/dice-rematch" data-en="Source and calculations">Sources et calculs</a>
+    <a href="https://github.com/PliQuartz/dice-rematch/issues" data-en="Report an error">Signaler une erreur</a>
+  </footer>
+</body>
+</html>

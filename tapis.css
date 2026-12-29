@@ -1,0 +1,293 @@
+*{box-sizing:border-box}
+:root{--feutre:#073f34;--noir:#092c2a;--vert:#005f51;--craie:#fff9e9;--dore:#ffda80;--papier:#fff5db;--rouge:#a32c1b;--bord:#93b29e;font:100%/1.45 "Segoe UI",Arial,sans-serif;color:var(--craie);background:var(--feutre)}
+body{margin:0 auto;padding:0 clamp(20px,6vw,104px);max-width:1430px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;padding:6px 12px;min-height:44px;min-width:44px;border-radius:0;touch-action:manipulation}
+button[aria-disabled=true]{cursor:default}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
+button,a,select,summary{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--dore);outline-offset:4px}
+button:not([aria-disabled=true]):active{transform:translateY(1px)}
+h1,h2,p,dl,dd,table{margin:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;text-wrap:balance}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
+th,td{padding:0}
+.seul{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+header,footer,nav,.tour,.numero,.petits,#explorer,.duels{display:flex;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid var(--bord);padding:10px 0;gap:6px 22px}
+header a,footer a{display:inline-flex;min-height:44px;align-items:center;font-size:.96rem}
+.nom{font-weight:650;font-size:1.16rem;margin-right:auto;gap:10px;text-decoration:none;letter-spacing:-.025em}
+.nom span{color:var(--dore);font-family:Georgia,serif;letter-spacing:.04em;font-size:.84em}
+nav{gap:2px}
+nav a{font-size:.92rem;justify-content:center;min-width:44px;text-decoration:none}
+nav [aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px;color:var(--dore)}
+.enseigne{margin:clamp(24px,5vh,66px) 0 clamp(23px,4.1vh,56px);text-align:center}
+h1{font-size:clamp(2.6rem,5.1vw,5.5rem);letter-spacing:-.038em;line-height:1.02;font-weight:700}
+.enseigne p{color:#e6f1df;font-size:clamp(1.05rem,1.32vw,1.22rem);margin:12px auto 0;text-wrap:balance}
+.jeu{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(34px,6.3vw,102px);align-items:center}
+.tapis,.ticket,.partie>*{min-width:0}
+.tour,.numero{justify-content:space-between;gap:8px 14px}
+.tour h2{font-size:clamp(1.9rem,3.2vw,3rem);line-height:1.1;font-style:italic;letter-spacing:-.015em}
+#echanger{display:flex;align-items:center;gap:9px;color:var(--dore);border-block:1px solid currentColor;font-weight:650;font-size:1rem;line-height:1.2}
+#echanger span:first-child{font-size:1.54rem;line-height:1}
+#des{margin:14px 0 0;table-layout:fixed;border-collapse:separate;border-spacing:0 5px}
+#des th{width:14.25%}
+#des tr>:first-child{width:14.5%}
+#colonnes th{font-size:.85rem;color:#e4efdf;padding-bottom:4px}
+.points{display:grid;width:clamp(24px,2vw,32px);aspect-ratio:1;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:9%;padding:clamp(3px,.25vw,4px);border:1px solid var(--bord);border-radius:23%;margin:auto}
+.points i{background:var(--craie);border-radius:100%}
+#des tbody th{background:#07362d;font:700 clamp(1.4rem,2.05vw,2rem)/1.05 Georgia,serif;color:#bad7c2}
+#des .joue th{color:var(--craie);border-left:3px solid var(--dore)}
+#des td{font:600 clamp(1.25rem,1.95vw,1.9rem)/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.025em;padding:clamp(10px,1.3vw,17px) 0;border-block:1px solid #8db4a2;color:#d3e6d6}
+#des td+td{border-left:1px solid #528074}
+#des td:last-child{border-right:1px solid #8db4a2}
+#des .joue td{color:#fffef5}
+#des td.ocre,#des td.lait{color:var(--noir);font-weight:700;background:var(--dore);border-color:#bc872e;box-shadow:0 2px 0 #0a2c28}
+#des td.lait{background:var(--craie);border-color:#bcb6a2}
+#des td.ocre:nth-child(6),#des td.lait:nth-child(6){border-left:2px dashed #705b35}
+.indication{font-size:1rem;color:#e5f0df;margin:7px 0 18px}
+.duels{gap:10px}
+.duels strong{margin-right:auto;font-size:1.02rem}
+.duels button,.petits button,#reprendre,#explorer button{border:1px solid var(--bord);font-weight:650}
+.duels button{font-family:Georgia,serif;font-size:1.16rem;flex:0 1 19%;min-height:48px}
+.duels [aria-pressed=true]{background:var(--craie);color:var(--feutre);box-shadow:inset 0 -4px var(--dore)}
+.ticket{position:relative;isolation:isolate;color:var(--noir);padding:clamp(20px,2vw,33px) clamp(20px,2.5vw,42px);margin-block:6px;background:var(--papier);box-shadow:4px 7px 0 #002c258a}
+.ticket:after,.ticket:before{content:"";position:absolute;left:0;right:0;height:7px;pointer-events:none;background:linear-gradient(45deg,transparent 50%,var(--papier) 51%) 0 0/14px 14px repeat-x,linear-gradient(-45deg,transparent 50%,var(--papier) 51%) 0 0/14px 14px repeat-x}
+.ticket:after{top:calc(100% - 1px);background-position-y:-7px}
+.ticket:before{bottom:calc(100% - 1px);transform:rotate(180deg);background-position-y:-7px}
+.numero{border-bottom:3px double #758576;padding-bottom:9px}
+.numero h2{font:700 1.1rem/1.25 Consolas,monospace;letter-spacing:.055em;text-transform:uppercase;color:var(--vert)}
+#progression{font:600 .9rem/1.25 Consolas,monospace;color:#654638}
+#question{font-size:clamp(1.04rem,1.48vw,1.34rem);margin:16px 0;line-height:1.34;font-weight:520;text-wrap:pretty}
+#pronostic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#pronostic button{font-weight:700;background:var(--noir);color:var(--craie);padding:9px 3px;min-height:50px;font-size:1.05rem;line-height:1.25;border:2px solid var(--noir)}
+#pronostic [aria-disabled=true]{color:#4f5853;background:none;border-color:#869385}
+#pronostic [aria-pressed=true]{border-color:var(--rouge);background:var(--rouge);color:#fff}
+#pronostic button:focus-visible{outline-color:var(--rouge);outline-offset:2px}
+#annonce{text-align:center;margin:20px 0 9px;padding-top:11px;border-top:1px dashed #897f66;color:#5a4b38;font-size:.96rem}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+dl>div{display:flex;flex-flow:column-reverse;text-align:center;justify-content:end}
+dl>div+div{border-left:1px solid #b8b69c}
+dd{font:600 clamp(2rem,3.3vw,3.5rem)/1.1 Georgia,serif;letter-spacing:-.04em;color:var(--noir)}
+dt{font-size:.93rem;font-weight:600;line-height:1.25;margin:3px 0 0}
+#conclusion{font-size:.98rem;line-height:1.4;margin-top:16px;min-height:2.8em;text-wrap:pretty}
+.suite{margin:clamp(34px,5.5vh,80px) 0 0;border-top:1px solid var(--bord)}
+details{border-bottom:1px solid var(--bord)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;font:600 clamp(1.16rem,1.58vw,1.46rem)/1.28 Georgia,serif;min-height:58px;padding-block:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 1.65rem/1 Arial,sans-serif;color:var(--dore)}
+details[open] summary:after{content:"−"}
+details[open]{padding-bottom:24px}
+details p{margin:12px 0;max-width:65ch;text-wrap:pretty}
+details h2{font:600 1.17rem/1.3 Consolas,monospace;color:var(--dore);margin:0}
+.partie{display:grid;grid-template-columns:1fr 1.1fr;gap:20px 7vw;margin-top:12px}
+#jets{max-width:560px}
+#jets td,#historique td,#historique th{border-bottom:1px solid #769b89;padding:9px 3px}
+#jets th:first-child{width:11%}
+#jets tr>:last-child{width:17%;font-weight:700}
+#jets td strong{display:inline-block;min-width:1.6em;margin-left:4px}
+#jets thead th,#historique thead th{font-size:.9rem;color:#d4e6d8}
+select{background:var(--craie);color:var(--noir);padding:4px 6px;font-weight:600}
+#partieFin{color:var(--dore);font-weight:650;letter-spacing:.02em}
+.petits,#explorer{gap:10px}
+#rejouer{flex-basis:100%;color:var(--dore);border-color:currentColor;text-wrap:balance}
+#comparer{display:none;font-weight:650;color:var(--vert);text-decoration:underline;text-underline-offset:.28em;padding:7px 0;text-align:left}
+#comparer:focus-visible{outline-color:var(--rouge)}
+#comparer:before,#rejouer:before{content:"⇅  " / ""}
+#historique{max-width:700px;margin-top:14px}
+#historique .ici{background:#17564b}
+#efface{display:inline-block;padding-left:.7rem}
+#explorer{margin:13px 0}
+#explorer button{font-size:1.4rem;line-height:1}
+#explorer label{font-weight:600}
+#explorer select{margin-left:.3rem}
+#symboles{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));max-width:940px;margin:20px 0}
+#symboles>*{background:var(--craie);display:grid;place-items:center;padding:13px 0}
+#symboles .debut{box-shadow:inset 1px 0 #809484}
+#symboles .choisi{background:var(--dore);border-block:3px solid var(--dore);margin-block:-3px}
+#symboles>*:before{content:"";display:block;width:55%;aspect-ratio:1;box-sizing:border-box}
+#symboles b:before{background:var(--noir);transform:rotate(45deg) scale(.85)}
+#symboles i:before{border:clamp(1px,.16vw,2px) solid var(--rouge);border-radius:50%}
+#somme{font-variant-numeric:tabular-nums;max-width:none}
+#terme{color:var(--dore);font-weight:650}
+footer{padding:18px 0 32px;gap:4px 26px}
+footer a{color:#dceae0}
+footer a:last-child{margin-left:auto}
+@media(hover:hover){
+ a:hover,summary:hover{color:var(--dore);text-decoration:underline}
+ #echanger:hover{background:var(--dore);color:var(--noir);border-color:var(--dore)}
+ #pronostic button[aria-disabled=false]:hover{color:var(--dore);background:#00564a}
+ .duels [aria-pressed=false]:hover,.petits button:hover,#explorer button:hover,#reprendre:hover{border-color:var(--dore);color:var(--dore)}
+}
+@media(max-width:1030px){
+ body{padding-inline:4vw}
+ .jeu{gap:28px;grid-template-columns:1fr 1.05fr}
+ #des td{padding-block:14px}
+ .ticket{padding:21px}
+ .duels button{flex-basis:21%}
+ .partie{gap:26px}
+}
+@media(max-width:820px){
+ body{max-width:660px;padding-inline:clamp(14px,4.8vw,32px)}
+ .jeu,.partie{grid-template-columns:minmax(0,1fr);gap:20px}
+ .enseigne{margin:24px 0}
+ .enseigne p{font-size:1rem}
+ .tour h2{font-size:1.9rem}
+ .duels{gap:9px}
+ .duels button{min-height:44px}
+ #des{margin-top:6px}
+ #des td{padding-block:10px}
+ .indication{margin:4px 0 11px}
+ .petits{gap:8px}
+ #comparer{display:block}
+ header{gap:4px 16px;padding-block:5px}
+ header a{font-size:.9rem}
+ .nom{font-size:1.06rem}
+ footer{column-gap:18px}
+ footer a:last-child{margin:0}
+}
+@media(max-width:560px){
+ header .papier{font-size:.85rem}
+ .nom{gap:6px}
+ .nom span{display:none}
+ header{gap:2px 5px}
+ .enseigne{margin:16px 0 10px;text-align:left}
+ .enseigne p{margin-top:8px;font-size:.93rem}
+ h1{font-size:clamp(1.75rem,8vw,2.6rem)}
+ .tour h2{font-size:1.66rem}
+ #echanger{font-size:.95rem;gap:6px;padding:4px 8px}
+ #des{border-spacing:0 3px;margin-top:4px}
+ #des td{font-size:1.19rem;padding-block:6px}
+ #des tbody th{font-size:1.25rem}
+ .points{width:20px;padding:2px}
+ #colonnes th{padding-bottom:0}
+ .indication{font-size:.91rem}
+ .ticket{padding:17px 18px}
+ #question{font-size:1.04rem;margin:11px 0 13px}
+ .numero h2{font-size:1rem}
+ .numero{padding-bottom:7px}
+ #pronostic button{font-size:.98rem;min-height:46px}
+ #annonce{margin-top:13px}
+ #conclusion,dt{font-size:.92rem}
+ .suite{margin-top:26px}
+ summary{font-size:1.11rem}
+ #jets td{padding-inline:0}
+ #jets td strong{margin-left:0;font-size:.94rem}
+ #jets select{min-width:42px;padding-inline:3px}
+ .petits button{font-size:.9rem;padding-inline:8px}
+ #symboles>*:before{width:63%}
+ footer{justify-content:space-between}
+ footer a{font-size:.9rem}
+}
+@media(max-width:448px){
+ header .papier{display:none}
+ .nom span{display:inline}
+}
+@media(max-width:365px){
+ body{padding-inline:12px}
+ h1{font-size:1.66rem}
+ .ticket{padding:14px}
+ #pronostic{gap:5px}
+ .duels{gap:6px}
+ #jets td strong{display:block;padding-top:5px}
+ .numero{gap:4px}
+ .numero h2,#progression{font-size:.9rem}
+}
+@media(max-width:560px) and (max-height:715px){
+ .enseigne p{display:none}
+ .enseigne{margin:9px 0 7px}
+ .ticket{padding-block:12px}
+ #question{margin:8px 0;font-size:1rem}
+ #des td{padding-block:4px}
+ #des{margin-top:2px}
+ .indication{margin:4px 0 7px;font-size:.87rem}
+ .jeu{gap:13px}
+}
+@media(min-width:821px) and (max-height:710px){
+ header{padding-block:4px}
+ .enseigne{margin:20px 0 23px}
+ .enseigne p{margin-top:8px}
+ h1{font-size:clamp(2.5rem,4vw,3.8rem)}
+ .ticket{padding-block:18px}
+ #question{margin-block:11px}
+ #annonce,#conclusion{margin-top:12px}
+ .suite{margin-top:29px}
+}
+.enseigne img{display:none}
+@media(min-width:821px){
+ body{padding:0;max-width:none}
+ header,footer,main>.jeu,main>.suite,noscript p{margin-inline:max(6vw,calc(50% - 617px))}
+ .enseigne{display:grid;grid-template-columns:minmax(0,1fr) min(56%,940px) minmax(0,1fr);gap:1vw;align-items:center}
+ .enseigne img{display:block;width:100%;height:auto;max-width:350px}
+ .enseigne .c{justify-self:end}
+ .enseigne p{max-width:55ch}
+ h1{font-size:min(5.1vw,5.5rem)}
+}
+@media(min-width:821px) and (max-width:1030px){
+ header,footer,main>.jeu,main>.suite,noscript p{margin-inline:4vw}
+}
+@media(min-width:821px) and (max-height:740px){
+ .enseigne{margin-block:13px 16px}
+ h1{font-size:min(4.45vw,4rem)}
+ .enseigne img{max-width:280px}
+}
+@media(min-width:395px) and (max-width:820px) and (min-height:720px){
+ .enseigne{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px 0;margin:10px 0}
+ .titre{display:contents}
+ .enseigne p{grid-area:2/1/3/3;text-align:center;max-width:57%;margin:0 auto;align-self:center}
+ .enseigne h1{grid-area:1/1/2/3;text-align:center}
+ .enseigne img{grid-row:2;display:block;width:44%;height:auto}
+ .enseigne .a{grid-column:1;justify-self:start;margin-left:-6px}
+ .enseigne .c{grid-column:2;justify-self:end;margin-right:-6px}
+}
+/* Les nombres des dés et des résultats se lisent chacun d'un bloc. */
+.ticket{container:ticket / inline-size}
+.tapis{container:plateau / inline-size}
+.suite{container:lecture / inline-size}
+.partie>div:last-child{container:colonnes / inline-size}
+#historique{table-layout:auto}
+dd,#des td,.duels button,#jets strong,#jets td:last-child,#historique tbody th{white-space:nowrap}
+#pronostic .signe,#historique .court{display:none}
+@container ticket (max-width:13.5rem){
+ dl{grid-template-columns:minmax(0,1fr)}
+ dl>div{flex-flow:row;align-items:center;justify-content:space-between;gap:.25rem;padding:.14rem 0;background:none}
+ dl>div+div{border:0;border-top:1px solid #b8b69c}
+ dd{font-size:1.48rem;line-height:1.15}
+ dt{text-align:left;margin:0}
+ #annonce{text-align:left;text-wrap:balance}
+ #pronostic button{padding-inline:1px}
+ #pronostic .signe{display:inline}
+ #pronostic .mot{display:none}
+}
+@container plateau (max-width:15.5rem){
+ .duels button{padding-inline:2px;flex:1;font-size:1.02rem}
+ .duels strong{font-size:.92rem}
+ #des td{font-size:1.04rem}
+ #echanger{padding-inline:4px;text-wrap:balance}
+}
+@container plateau (max-width:10.6rem){
+ .duels strong{flex-basis:100%}
+}
+@container colonnes (max-width:16.5rem){
+ #jets th:first-child{width:15%}
+ #jets tr>:last-child{width:26%}
+ #jets td strong{display:block;padding-top:4px;margin-left:0}
+ #jets thead th{font-size:.79rem;line-height:1.3}
+ #jets select{min-width:42px;padding-inline:1px}
+}
+@container lecture (max-width:16.5rem){
+ #historique thead th{font-size:.79rem;line-height:1.3}
+ #historique .court{display:inline}
+ #historique .long{display:none}
+ #historique td,#historique th{padding-inline:1px}
+ #historique thead th{padding-inline:2px}
+ #efface{padding:8px 0}
+}
+@media(forced-colors:active){
+ .ticket{outline:1px solid CanvasText;box-shadow:none}
+ #des td.ocre{border-block:3px double CanvasText}
+ .points,.points i,#symboles b,#symboles i{forced-color-adjust:none}
+ .points{background:var(--feutre)}
+ button[aria-pressed=true],nav [aria-current]{outline:2px solid Highlight;outline-offset:-5px;text-decoration:underline}
+ button:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible{outline:3px double CanvasText;outline-offset:2px}
+}
